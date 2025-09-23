@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Virat Kohli Prediction</title>
+</head>
+<body>
+    <h2>Virat Kohli Match Result Predictor</h2>
+    <form action="/predict" method="post">
+        <label>No.:</label><input type="text" name="No"><br><br>
+        <label>Runs:</label><input type="text" name="Runs"><br><br>
+        <label>Position:</label><input type="text" name="Position"><br><br>
+        <label>Innings:</label><input type="text" name="Innings"><br><br>
+        <input type="submit" value="Predict">
+    </form>
+    <br>
+    <h3>{{ prediction_text }}</h3>
+</body>
+</html>
