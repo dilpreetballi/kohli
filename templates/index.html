@@ -759,16 +759,13 @@
             <h3>👨‍💻 Dilpreet</h3>
             <div class="contact-info">
                 <div class="contact-item">
-                    <div class="contact-icon">🤖</div>
-                    <div class="contact-text">AI/ML Training</div>
-                </div>
-                <div class="contact-item">
                     <div class="contact-icon">📱</div>
                     <div class="contact-text">8544817896</div>
                 </div>
                 <div class="contact-item">
                     <div class="contact-icon">✉️</div>
                     <div class="contact-text">dilpreetballi62@gmail.com</div>
+                    <div class="contact-text">AI/ML Training</div>
                 </div>
             </div>
             
@@ -828,3 +825,260 @@
             <div id="stats" class="stats" style="display: none;">
                 <div class="stat-card">
                     <div class="stat-value" id="winProbability">-</div>
+                    <div class="stat-label">Win Probability</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="impactRating">-</div>
+                    <div class="stat-label">Impact Rating</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced particle system with multiple types
+        function createParticles() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            
+            // Regular particles
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+                bgAnimation.appendChild(particle);
+            }
+            
+            // Large particles
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle', 'large');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                bgAnimation.appendChild(particle);
+            }
+            
+            // Glowing particles
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle', 'glow');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+                bgAnimation.appendChild(particle);
+            }
+            
+            // Shooting stars
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 10 + 's';
+                star.style.animationDuration = (2 + Math.random() * 2) + 's';
+                bgAnimation.appendChild(star);
+            }
+        }
+        
+        createParticles();
+        
+        // Regenerate particles periodically for continuous animation
+        setInterval(createParticles, 15000);
+        
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const button = document.querySelector('.predict-btn');
+            const originalText = button.innerHTML;
+            
+            // Add loading state
+            button.innerHTML = 'Analyzing...';
+            button.classList.add('loading');
+            button.disabled = true;
+            
+            setTimeout(() => {
+                const matchNo = parseInt(document.getElementById('matchNo').value);
+                const runs = parseInt(document.getElementById('runs').value);
+                const position = parseInt(document.getElementById('position').value);
+                const innings = parseInt(document.getElementById('innings').value);
+                
+                const prediction = predictMatchResult(matchNo, runs, position, innings);
+                displayResult(prediction);
+                
+                // Remove loading state
+                button.innerHTML = originalText;
+                button.classList.remove('loading');
+                button.disabled = false;
+            }, 1500);
+        });
+        
+        function predictMatchResult(matchNo, runs, position, innings) {
+            let baseScore = 0;
+            let winProbability = 0;
+            let impactRating = 'Low';
+            let resultText = '';
+            let resultClass = 'warning';
+            
+            // Runs impact (most important factor)
+            if (runs >= 100) {
+                baseScore += 40;
+                impactRating = 'Exceptional';
+            } else if (runs >= 75) {
+                baseScore += 30;
+                impactRating = 'High';
+            } else if (runs >= 50) {
+                baseScore += 20;
+                impactRating = 'Good';
+            } else if (runs >= 30) {
+                baseScore += 10;
+                impactRating = 'Average';
+            } else if (runs >= 15) {
+                baseScore += 5;
+                impactRating = 'Below Average';
+            }
+            
+            // Position impact
+            if (position <= 3) {
+                baseScore += 15; // Top order crucial
+            } else if (position <= 5) {
+                baseScore += 10; // Middle order important
+            } else {
+                baseScore += 5; // Lower order
+            }
+            
+            // Innings impact
+            if (innings === 2) {
+                baseScore += 10; // Chasing is crucial
+            } else {
+                baseScore += 5;
+            }
+            
+            // Experience factor (based on match number)
+            if (matchNo > 200) {
+                baseScore += 10; // Veteran experience
+            } else if (matchNo > 100) {
+                baseScore += 5;
+            }
+            
+            // Calculate win probability
+            winProbability = Math.min(95, Math.max(5, baseScore + Math.random() * 10));
+            
+            // Determine result
+            if (winProbability >= 75) {
+                resultText = `🎉 HIGH CHANCE OF VICTORY! With ${runs} runs from position ${position}, India is likely to win this match!`;
+                resultClass = 'success';
+            } else if (winProbability >= 50) {
+                resultText = `⚖️ BALANCED MATCH! ${runs} runs from Virat gives India a fighting chance, but it could go either way.`;
+                resultClass = 'warning';
+            } else {
+                resultText = `😰 TOUGH SITUATION! Despite Virat's ${runs} runs, India faces an uphill battle in this match.`;
+                resultClass = 'warning';
+            }
+            
+            // Special cases for exceptional performances
+            if (runs >= 150) {
+                resultText = `🔥 MATCH-WINNING KNOCK! Virat's incredible ${runs} runs almost guarantees victory!`;
+                resultClass = 'success';
+                winProbability = Math.max(90, winProbability);
+            } else if (runs === 0) {
+                resultText = `💔 DUCK! Virat's dismissal for 0 puts India in serious trouble.`;
+                winProbability = Math.min(25, winProbability);
+            }
+            
+            return {
+                text: resultText,
+                class: resultClass,
+                probability: Math.round(winProbability),
+                impact: impactRating
+            };
+        }
+        
+        function displayResult(prediction) {
+            const resultDiv = document.getElementById('result');
+            const statsDiv = document.getElementById('stats');
+            
+            // Hide first, then show with animation
+            resultDiv.style.display = 'none';
+            statsDiv.style.display = 'none';
+            
+            setTimeout(() => {
+                resultDiv.textContent = prediction.text;
+                resultDiv.className = `result ${prediction.class}`;
+                resultDiv.style.display = 'block';
+                
+                document.getElementById('winProbability').textContent = prediction.probability + '%';
+                document.getElementById('impactRating').textContent = prediction.impact;
+                
+                statsDiv.style.display = 'grid';
+                
+                // Smooth scroll to result
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+        
+        // Enhanced hover effects and micro-interactions
+        const formInputs = document.querySelectorAll('input, select');
+        formInputs.forEach((input, index) => {
+            // Staggered entrance animation
+            input.style.animation = `slideInUp 0.8s ease-out ${0.6 + index * 0.1}s both`;
+            
+            input.addEventListener('focus', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+                this.parentElement.style.transform = 'scale(1.02)';
+                
+                // Create ripple effect
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.3);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                    left: 50%;
+                    top: 50%;
+                    width: 20px;
+                    height: 20px;
+                    margin: -10px 0 0 -10px;
+                `;
+                this.parentElement.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.parentElement.style.transform = 'scale(1)';
+            });
+            
+            // Add floating label effect
+            input.addEventListener('input', function() {
+                if (this.value) {
+                    this.previousElementSibling.style.transform = 'translateY(-25px) scale(0.8)';
+                    this.previousElementSibling.style.color = '#ffd93d';
+                } else {
+                    this.previousElementSibling.style.transform = 'translateY(0) scale(1)';
+                    this.previousElementSibling.style.color = 'rgba(255, 255, 255, 0.9)';
+                }
+            });
+        });
+        
+        // Add ripple animation keyframes dynamically
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+    </script>
+</body>
+</html>
