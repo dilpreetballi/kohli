@@ -490,7 +490,16 @@
             font-weight: 500;
         }
         
-        input[type="number"]::placeholder, select option {
+        input[type="number"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        select option {
+            background: #2c3e50;
+            color: #ecf0f1;
+        }
+        
+        select option:first-child {
             color: rgba(255, 255, 255, 0.6);
         }
         
