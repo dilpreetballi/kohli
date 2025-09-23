@@ -1,18 +1,436 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Virat Kohli Prediction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virat Kohli Match Result Predictor</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 280px;
+            min-height: 400px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sidebar h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 18px;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .contact-text {
+            color: #34495e;
+            font-size: 14px;
+            word-break: break-all;
+        }
+        
+        .project-link {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .project-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .developer-badge {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            border-radius: 10px;
+            color: #2d5016;
+            font-weight: bold;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .sidebar {
+                width: 100%;
+                max-width: 500px;
+                order: 2;
+                margin-top: 20px;
+            }
+            
+            .container {
+                order: 1;
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #34495e;
+            font-weight: 600;
+        }
+        
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .predict-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 20px;
+            display: none;
+        }
+        
+        .result.success {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e6cf 100%);
+            color: #2d5016;
+            display: block;
+        }
+        
+        .result.warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: #8b1538;
+            display: block;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        .cricket-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+    </style>
 </head>
 <body>
-    <h2>Virat Kohli Match Result Predictor</h2>
-    <form action="/predict" method="post">
-        <label>No.:</label><input type="text" name="No"><br><br>
-        <label>Runs:</label><input type="text" name="Runs"><br><br>
-        <label>Position:</label><input type="text" name="Position"><br><br>
-        <label>Innings:</label><input type="text" name="Innings"><br><br>
-        <input type="submit" value="Predict">
-    </form>
-    <br>
-    <h3>{{ prediction_text }}</h3>
+    <div class="sidebar">
+        <h3>👨‍💻 Developer Info</h3>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div class="contact-text">8544817896</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-text">dilpreetballi62@gmail.com</div>
+            </div>
+        </div>
+        
+        <a href="https://colab.research.google.com/drive/15qGU_W4cwh5Kz44YncHadq0JSXK8onZR?usp=sharing" 
+           target="_blank" 
+           class="project-link">
+            🔬 View Colab Project
+        </a>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="cricket-icon">🏏</div>
+            <h1>Virat Kohli Predictor</h1>
+            <div class="subtitle">Predict match outcomes based on Virat's performance</div>
+        </div>
+        
+        <form id="predictionForm">
+            <div class="form-group">
+                <label for="matchNo">Match Number:</label>
+                <input type="number" id="matchNo" name="matchNo" min="1" max="500" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="runs">Runs Scored:</label>
+                <input type="number" id="runs" name="runs" min="0" max="300" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="position">Batting Position:</label>
+                <select id="position" name="position" required>
+                    <option value="">Select Position</option>
+                    <option value="1">1 - Opener</option>
+                    <option value="2">2 - Opener</option>
+                    <option value="3">3 - First Drop</option>
+                    <option value="4">4 - Middle Order</option>
+                    <option value="5">5 - Middle Order</option>
+                    <option value="6">6 - Finisher</option>
+                    <option value="7">7 - Lower Order</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="innings">Innings:</label>
+                <select id="innings" name="innings" required>
+                    <option value="">Select Innings</option>
+                    <option value="1">1st Innings</option>
+                    <option value="2">2nd Innings</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="predict-btn">🔮 Predict Match Result</button>
+        </form>
+        
+        <div id="result" class="result"></div>
+        
+        <div id="stats" class="stats" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="winProbability">-</div>
+                <div class="stat-label">Win Probability</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="impactRating">-</div>
+                <div class="stat-label">Impact Rating</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const matchNo = parseInt(document.getElementById('matchNo').value);
+            const runs = parseInt(document.getElementById('runs').value);
+            const position = parseInt(document.getElementById('position').value);
+            const innings = parseInt(document.getElementById('innings').value);
+            
+            const prediction = predictMatchResult(matchNo, runs, position, innings);
+            displayResult(prediction);
+        });
+        
+        function predictMatchResult(matchNo, runs, position, innings) {
+            let baseScore = 0;
+            let winProbability = 0;
+            let impactRating = 'Low';
+            let resultText = '';
+            let resultClass = 'warning';
+            
+            // Runs impact (most important factor)
+            if (runs >= 100) {
+                baseScore += 40;
+                impactRating = 'Exceptional';
+            } else if (runs >= 75) {
+                baseScore += 30;
+                impactRating = 'High';
+            } else if (runs >= 50) {
+                baseScore += 20;
+                impactRating = 'Good';
+            } else if (runs >= 30) {
+                baseScore += 10;
+                impactRating = 'Average';
+            } else if (runs >= 15) {
+                baseScore += 5;
+                impactRating = 'Below Average';
+            }
+            
+            // Position impact
+            if (position <= 3) {
+                baseScore += 15; // Top order crucial
+            } else if (position <= 5) {
+                baseScore += 10; // Middle order important
+            } else {
+                baseScore += 5; // Lower order
+            }
+            
+            // Innings impact
+            if (innings === 2) {
+                baseScore += 10; // Chasing is crucial
+            } else {
+                baseScore += 5;
+            }
+            
+            // Experience factor (based on match number)
+            if (matchNo > 200) {
+                baseScore += 10; // Veteran experience
+            } else if (matchNo > 100) {
+                baseScore += 5;
+            }
+            
+            // Calculate win probability
+            winProbability = Math.min(95, Math.max(5, baseScore + Math.random() * 10));
+            
+            // Determine result
+            if (winProbability >= 75) {
+                resultText = `🎉 HIGH CHANCE OF VICTORY! With ${runs} runs from position ${position}, India is likely to win this match!`;
+                resultClass = 'success';
+            } else if (winProbability >= 50) {
+                resultText = `⚖️ BALANCED MATCH! ${runs} runs from Virat gives India a fighting chance, but it could go either way.`;
+                resultClass = 'warning';
+            } else {
+                resultText = `😰 TOUGH SITUATION! Despite Virat's ${runs} runs, India faces an uphill battle in this match.`;
+                resultClass = 'warning';
+            }
+            
+            // Special cases for exceptional performances
+            if (runs >= 150) {
+                resultText = `🔥 MATCH-WINNING KNOCK! Virat's incredible ${runs} runs almost guarantees victory!`;
+                resultClass = 'success';
+                winProbability = Math.max(90, winProbability);
+            } else if (runs === 0) {
+                resultText = `💔 DUCK! Virat's dismissal for 0 puts India in serious trouble.`;
+                winProbability = Math.min(25, winProbability);
+            }
+            
+            return {
+                text: resultText,
+                class: resultClass,
+                probability: Math.round(winProbability),
+                impact: impactRating
+            };
+        }
+        
+        function displayResult(prediction) {
+            const resultDiv = document.getElementById('result');
+            const statsDiv = document.getElementById('stats');
+            
+            resultDiv.textContent = prediction.text;
+            resultDiv.className = `result ${prediction.class}`;
+            
+            document.getElementById('winProbability').textContent = prediction.probability + '%';
+            document.getElementById('impactRating').textContent = prediction.impact;
+            
+            statsDiv.style.display = 'grid';
+            
+            // Smooth scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
 </body>
 </html>
